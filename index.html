@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parama Tour and Travel - Paket Wisata Bali Terbaik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF',
+                        secondary: '#3B82F6',
+                        accent: '#10B981',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Section Specific Styles */
+        .hero-image {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://i.ibb.co.com/B2Dt59zF/pura-bali-png-20.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Destination Card Hover Effect */
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Payment Method Grayscale Effect */
+        .payment-method {
+            filter: grayscale(100%);
+            transition: filter 0.3s;
+        }
+
+        .payment-method:hover {
+            filter: grayscale(0%);
+        }
+
+        /* Mobile Menu Styles */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: none;
+            }
+            .mobile-menu.active {
+                display: flex;
+            }
+        }
+
+        /* Package Card Specific Styles */
+        .package-card {
+            background-color: white;
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-lg */
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .package-card-img {
+            width: 100%;
+            height: 200px; /* Fixed height for images in cards */
+            object-fit: cover;
+        }
+
+        .package-card-detail-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-card-detail-item i {
+            margin-right: 0.5rem;
+            color: #3B82F6; /* secondary color */
+            margin-top: 0.25rem; /* Align icon with text */
+        }
+
+        /* Styles for the second table (Paket Ubud, Tabanan, etc.) */
+        .package-price-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .package-price-table th,
+        .package-price-table td {
+            padding: 0.75rem 1.5rem; /* px-6 py-3/4 */
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0; /* divide-gray-200 */
+        }
+
+        .package-price-table thead th {
+            background-color: #1E40AF; /* primary color */
+            color: white;
+            font-weight: 500; /* font-medium */
+            text-transform: uppercase;
+            font-size: 0.75rem; /* text-xs */
+            letter-spacing: 0.05em; /* tracking-wider */
+        }
+
+        .package-price-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Responsive styles for the second table */
+        @media screen and (max-width: 768px) {
+            .package-price-table thead {
+                display: none;
+            }
+
+            .package-price-table,
+            .package-price-table tbody,
+            .package-price-table tr,
+            .package-price-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .package-price-table tr {
+                margin-bottom: 1rem;
+                border: 1px solid #e2e8f0;
+                border-radius: 0.5rem;
+                box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+                padding: 1rem;
+            }
+
+            .package-price-table td {
+                text-align: right;
+                padding-left: 50%;
+                position: relative;
+                border: none;
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+                white-space: normal;
+            }
+
+            .package-price-table td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 45%;
+                padding-left: 1rem;
+                font-weight: bold;
+                text-align: left;
+                color: #1E40AF;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="mr-4">
+                    <img src="https://i.ibb.co.com/sdnfLpmw/logo-parama-tour.png" alt="Logo Parama Tour and Travel - Perusahaan travel profesional dengan logo bergaya modern" class="h-16 w-auto">
+                </div>
+                <h1 class="text-xl md:text-2xl font-bold text-primary">PARAMA TOUR AND TRAVEL</h1>
+            </div>
+
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-primary font-medium hover:text-secondary">Beranda</a>
+                <a href="#about" class="text-gray-600 hover:text-secondary">Tentang Kami</a>
+                <a href="#destinations" class="text-gray-600 hover:text-secondary">Destinasi</a>
+                <a href="#packages" class="text-gray-600 hover:text-secondary">Paket Wisata</a>
+                <a href="#location" class="text-gray-600 hover:text-secondary">Lokasi</a>
+                <a href="#contact" class="text-gray-600 hover:text-secondary">Kontak</a>
+            </div>
+
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-primary focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden flex-col bg-white py-2 px-4 space-y-3 border-t">
+            <a href="#home" class="block py-2 text-primary">Beranda</a>
+            <a href="#about" class="block py-2 text-gray-600">Tentang Kami</a>
+            <a href="#destinations" class="block py-2 text-gray-600">Destinasi</a>
+            <a href="#packages" class="block py-2 text-gray-600">Paket Wisata</a>
+            <a href="#location" class="block py-2 text-gray-600">Lokasi</a>
+            <a href="#contact" class="block py-2 text-gray-600">Kontak</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-image h-screen flex items-center justify-center text-white relative">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Partner Terbaik Wisata Anda di Bali</h1>
+            <p class="text-xl md:text-2xl mb-8">Nikmati pengalaman liburan tak terlupakan dengan paket wisata eksklusif dari kami</p>
+            <a href="#packages" class="bg-accent hover:bg-green-500 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 inline-block">Lihat Paket Wisata</a>
+        </div>
+
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+            <a href="#about" class="text-white animate-bounce">
+                <i class="fas fa-chevron-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-primary mb-4">Tentang Parama Tour and Travel</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/81ee010a-4426-46e9-90b5-63991db56d57.png" alt="Pura Luhur Batukaru di Tabanan dikelilingi hutan tropis yang rimbun dengan kabut pagi" class="w-full h-full object-cover">
+                    </div>
+
+                <div class="md:w-1/2">
+                    <p class="text-lg mb-6">Parama Tour and Travel adalah biro perjalanan profesional yang beroperasi di Bali, menyediakan berbagai paket wisata dengan pelayanan terbaik sejak tahun 2024.</p>
+
+                    <p class="text-lg mb-6">Kami berkomitmen memberikan pengalaman wisata yang tak terlupakan dengan berbagai pilihan paket wisata di seluruh Bali, mulai dari Ubud, Tabanan, Buleleng, hingga Nusa Dua.</p>
+
+                    <p class="text-lg mb-6">Dengan tim profesional yang berpengalaman, kami siap membantu Anda merencanakan liburan impian di Bali dengan penuh kenyamanan dan kemudahan.</p>
+
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-white p-4 rounded-lg shadow-md flex items-center">
+                            <div class="bg-accent text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span>Berpengalaman</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md flex items-center">
+                            <div class="bg-accent text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <span>Pelayanan Ramah</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md flex items-center">
+                            <div class="bg-accent text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <span>Aman & Terpercaya</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-primary mb-4">Destinasi Wisata Bali</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Temukan keindahan Bali melalui berbagai destinasi menarik yang kami tawarkan</p>
+                <div class="w-20 h-1 bg-secondary mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Ubud -->
+                <div class="destination-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://bali-river-rafting.com/assets/images/ubud.jpg" alt="Pemandangan sawah berundak di Ubud dengan pemandangan hijau dan pohon kelapa di kejauhan" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Wisata Ubud</h3>
+                        <p class="text-gray-600 mb-4">Jantung budaya Bali dengan pemandangan sawah berundak, kesenian tradisional, dan pemandian suci.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-secondary mr-2 mt-1"></i>
+                                <span>Tegallalang Rice Terrace, Goa Gajah, Tirta Empul</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-clock text-secondary mr-2 mt-1"></i>
+                                <span>Full Day Tour (8-10 jam)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tabanan -->
+                <div class="destination-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://img.okezone.com/content/2020/11/19/25/2312189/berlibur-ke-jatiluwih-ini-restoran-yang-wajib-dikunjungi-rYXj4eAwne.jpg" alt="Pura Luhur Batukaru di Tabanan dikelilingi hutan tropis yang rimbun dengan kabut pagi" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Wisata Tabanan</h3>
+                        <p class="text-gray-600 mb-4">Keindahan alam dan warisan budaya dengan jejeran pura megah dan danau berhutan.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-secondary mr-2 mt-1"></i>
+                                <span>Pura Luhur Batukaru, Jatiluwih, Tanah Lot</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-clock text-secondary mr-2 mt-1"></i>
+                                <span>Full Day Tour (8-10 jam)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Buleleng -->
+                <div class="destination-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://zjglidcehtsqqqhbdxyp.supabase.co/storage/v1/object/public/atourin/images/destination/buleleng/air-terjun-aling-aling-profile1645615366.jpeg?x-image-process=image/resize,p_100,limit_1/imageslim" alt="Air terjun Gitgit di Buleleng dengan air jernih jatuh dari tebing tinggi ke kolam alam yang dikelilingi hutan" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Wisata Buleleng</h3>
+                        <p class="text-gray-600 mb-4">Destinasi alam menakjubkan dengan air terjun, pantai pasir hitam, dan hutan hijau nan asri.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-secondary mr-2 mt-1"></i>
+                                <span>Air Terjun Gitgit, Lovina, Pemuteran</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-clock text-secondary mr-2 mt-1"></i>
+                                <span>Full Day Tour (10-12 jam)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Nusa Dua -->
+                <div class="destination-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://bb.trvcdn.net/uploads/galleries/158676862757465fc255145_balangan_beach_bali_.jpg" alt="Pantai Nusa Dua dengan pasir putih dan air laut biru jernih serta resor mewah di tepi pantai" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Wisata Nusa Dua</h3>
+                        <p class="text-gray-600 mb-4">Kawasan wisata eksklusif dengan pantai berpasir putih dan resor mewah berstandar internasional.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-secondary mr-2 mt-1"></i>
+                                <span>Pantai Geger, Pura Uluwatu, GWK Cultural Park</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-clock text-secondary mr-2 mt-1"></i>
+                                <span>Full Day Tour (8-10 jam)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Optional Additional Destination (Karangasem) -->
+                <div class="destination-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://tempatwisataunik.com/wp-content/uploads/2016/02/Pura-Besakih.jpg" alt="Pura Lempuyang dengan gerbang terkenal yang membingkai Gunung Agung di kejauhan saat matahari terbit" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Wisata Karangasem</h3>
+                        <p class="text-gray-600 mb-4">Kawasan timur Bali dengan panorama Gunung Agung, istana air, dan pantai eksotis.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-secondary mr-2 mt-1"></i>
+                                <span>Pura Lempuyang, Tirta Gangga, Candidasa</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-clock text-secondary mr-2 mt-1"></i>
+                                <span>Full Day Tour (10-12 jam)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Optional Additional Destination (Denpasar) -->
+                <div class="destination-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://www.denpasarkota.go.id/public/uploads/berita/berita_192310071047_Catat%21EmpatDestinasiWajibSaatWisatakeDenpasar.jpg" alt="Pasar Badung yang sibuk di Denpasar dengan berbagai pedagang menjual buah, rempah, dan kerajinan lokal" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Wisata Denpasar</h3>
+                        <p class="text-gray-600 mb-4">Ibukota Bali dengan sentra kerajinan tradisional dan jajanan khas Bali yang lezat.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-secondary mr-2 mt-1"></i>
+                                <span>Bajra Sandhi, Pasar Badung, Museum Bali</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-clock text-secondary mr-2 mt-1"></i>
+                                <span>Half Day Tour (4-5 jam)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-primary mb-4">Paket Wisata Unggulan</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Pilih paket wisata terbaik yang sesuai dengan keinginan Anda</p>
+                <div class="w-20 h-1 bg-secondary mx-auto"></div>
+            </div>
+
+            <!-- Grid for Package Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 1. East Bali Tour -->
+                <div class="package-card">
+                    <img src="https://thumb.viva.co.id/media/frontend/thumbs3/2022/05/17/628317f152572-lempuyang-temple_665_374.jpg" alt="Snorkeling - Blue Lagoon Padangbai" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">East Bali Private Tour</h3>
+                        <p class="text-gray-600 mb-4">Jelajahi budaya Bali Aga, taman air indah, pura ikonik, dan pantai pasir putih di Bali Timur dengan supir pribadi.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Tenganan Village, Tirta Gangga, Lempuyang Temple, Virgin Beach</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 10 jam</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-user"></i>
+                                <span>Usia: 3–80 tahun</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-language"></i>
+                                <span>Pemandu: English</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-ticket-alt"></i>
+                                <span>Tiket: Mobile Ticket</span>
+                            </div>
+                            <p class="text-green-600 font-semibold">Free cancellation • Reserve now & pay later • Lowest price guarantee</p>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20East%20Bali%20Private%20Tour." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 2. Best of Bali Highlands -->
+                <div class="package-card">
+                    <img src="https://www.dejogja.co.id/wp-content/uploads/2025/03/29-KINTAMANI-BALI-IMG-2-1200x800.jpg" alt="Twin Lakes, Ulun Danu Beratan" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Private Full-Day Tour: Best of Bali Highlands</h3>
+                        <p class="text-gray-600 mb-4">Nikmati keindahan alam Bali tengah & utara bersama supir pribadi. Termasuk danau kembar, pura ikonik, sawah UNESCO, & Tanah Lot.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Twin Lakes, Ulun Danu Beratan, Hot Springs, Jatiluwih Rice Terrace, Tanah Lot, Handara Gate</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 8–10 jam</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-user"></i>
+                                <span>Usia: 2–70 tahun</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-language"></i>
+                                <span>Pemandu: English (Live, Audio, Written)</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-ticket-alt"></i>
+                                <span>Tiket: Mobile Ticket</span>
+                            </div>
+                            <p class="text-green-600 font-semibold">Free cancellation • Reserve now & pay later • Lowest price guarantee</p>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Best%20of%20Bali%20Highlands." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 3. Traditional Village Tour -->
+                <div class="package-card">
+                    <img src="https://www.safarfriendly.com/wp-content/uploads/2024/05/gunung-batur.jpg" alt="Traditional Village & Coast" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Bali Full-Day Traditional Village Tour (All Inclusive)</h3>
+                        <p class="text-gray-600 mb-4">Sempurna untuk traveler dengan waktu terbatas. Dalam 1 hari, kunjungi highlight budaya, alam, & satwa liar Bali.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Kintamani Volcano, Sacred Monkey Forest, Traditional Villages</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 24 jam</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-language"></i>
+                                <span>Pemandu: English</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-hotel"></i>
+                                <span>Fasilitas: Hotel pickup/drop-off + Buffet lunch</span>
+                            </div>
+                            <p class="text-green-600 font-semibold">Free cancellation • Reserve now & pay later</p>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Traditional%20Village%20Tour." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 4. Ubud Tour -->
+                <div class="package-card">
+                    <img src="https://blog.igloo.co.id/wp-content/uploads/2025/01/tempat-wisata-di-ubud-kitzcorner-via-Shutterstock-1024x683.jpg" alt="Ubud Palace, Monkey Forest" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Ubud Cultural Tour</h3>
+                        <p class="text-gray-600 mb-4">Temukan seni, budaya, dan panorama hijau Ubud bersama pemandu lokal.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Ubud Palace, Monkey Forest, Tegalalang Rice Terrace, Art Market</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 8 jam</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-language"></i>
+                                <span>Pemandu: English</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Ubud%20Cultural%20Tour." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 5. Tanah Lot Sunset -->
+                <div class="package-card">
+                    <img src="https://balitour.co.id/halfdaytour/wp-content/uploads/2021/04/tanah-lot-sunset-tour.jpg" alt="Tanah Lot Temple" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Tanah Lot Sunset Tour</h3>
+                        <p class="text-gray-600 mb-4">Saksikan sunset terbaik Bali di Tanah Lot setelah menjelajah pura kuno dan perkebunan kopi.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Tanah Lot Temple, Taman Ayun Temple, Coffee Plantation</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 6 jam</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Tanah%20Lot%20Sunset%20Tour." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 6. Nusa Penida -->
+                <div class="package-card">
+                    <img src="https://asset.kompas.com/crops/vNauB6V8qp6BuIcv1hMYkx6J1Q0=/0x0:1000x667/750x500/data/photo/2021/12/18/61bdbac6b002c.jpg" alt="Kelingking Beach, Nusa Penida" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Nusa Penida Day Trip</h3>
+                        <p class="text-gray-600 mb-4">Rasakan keindahan pulau Nusa Penida dengan pemandangan spektakuler dan pantai tersembunyi.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Kelingking Beach, Broken Beach, Angel’s Billabong, Crystal Bay</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 24 jam</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-car"></i>
+                                <span>Transportasi: Fast Boat + Private Car</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Nusa%20Penida%20Day%20Trip." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 7. Kintamani Volcano -->
+                <div class="package-card">
+                    <img src="https://ik.imagekit.io/tvlk/blog/2022/05/05.Mount-Batur.jpg?tr=q-70,c-at_max,w-500,h-300,dpr-2" alt="Mount Batur View" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Kintamani Volcano Tour</h3>
+                        <p class="text-gray-600 mb-4">Nikmati panorama Gunung dan Danau Batur, dengan kesempatan mencicipi kopi luwak Bali.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Mount Batur View, Lake Batur, Coffee Plantation</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 8 jam</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Kintamani%20Volcano%20Tour." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 8. Bali Waterfalls -->
+                <div class="package-card">
+                    <img src="https://mediaim.expedia.com/destination/1/20ab7e5863c9410809e2ecd5326e79c5.jpg" alt="Tegenungan Waterfall" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Bali Waterfall Adventure</h3>
+                        <p class="text-gray-600 mb-4">Jelajahi air terjun eksotis Bali dengan panorama alam menakjubkan.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Tegenungan, Tukad Cepung, Gitgit</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 9 jam</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Bali%20Waterfall%20Adventure." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 9. Snorkeling -->
+                <div class="package-card">
+                    <img src="https://ds393qgzrxwzn.cloudfront.net/resize/m500x500/cat1/img/images/0/WriOW9gV5v.jpg" alt="Snorkeling - Blue Lagoon Padangbai" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Snorkeling Adventure: Blue Lagoon & Tanjung Jepun</h3>
+                        <p class="text-gray-600 mb-4">Snorkeling di perairan jernih Bali Timur, spot ikan tropis & karang berwarna.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Blue Lagoon, Tanjung Jepun (Padang Bai)</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 6 jam</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Snorkeling%20Adventure." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 10. Rafting -->
+                <div class="package-card">
+                    <img src="https://visitjawatengah.jatengprov.go.id/assets/images/bba4aa61-9f94-4041-aab2-88680957df6c.jpg" alt="Ayung River Rafting" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Bali White Water Rafting Adventure</h3>
+                        <p class="text-gray-600 mb-4">Arungi sungai deras dengan instruktur profesional—aman untuk pemula hingga pro.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Ayung River / Telaga Waja River</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 6 jam</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-user"></i>
+                                <span>Usia: 7–60 tahun</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20White%20Water%20Rafting." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 11. Bali Safari & Marine Park -->
+                <div class="package-card">
+                    <img src="https://ik.imagekit.io/tvlk/blog/2022/04/Bali-Safari-Park-Traveloka-Xperience-5.jpg?tr=q-70,c-at_max,w-500,h-250,dpr-2" alt="Bali Safari & Marine Park" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Bali Safari & Marine Park Experience</h3>
+                        <p class="text-gray-600 mb-4">Nikmati pengalaman safari keluarga di Bali dengan hewan-hewan eksotis dari 3 benua.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Safari Bus Tour, Animal Show, Freshwater Aquarium</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 8-10 jam</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Bali%20Safari%20&%20Marine%20Park." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 12. Balinese Cooking Class -->
+                <div class="package-card">
+                    <img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/13/ce/9f/55.jpg" alt="Balinese Cooking Class" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Balinese Cooking Class with Market Tour</h3>
+                        <p class="text-gray-600 mb-4">Belajar masak masakan Bali otentik langsung dari chef lokal, dimulai dengan kunjungan ke pasar tradisional.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Traditional Market, Balinese Kitchen</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 5 jam</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Balinese%20Cooking%20Class." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 13. Cycling Tour -->
+                <div class="package-card">
+                    <img src="https://i.ibb.co.com/hRL1pcD9/Bersepda-Bali-600x320.webp" alt="Ubud Countryside Cycling" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Bali Cycling Tour</h3>
+                        <p class="text-gray-600 mb-4">Bersepeda menyusuri pedesaan Ubud yang asri.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Ubud Countryside</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 4 jam</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Bali%20Cycling%20Tour." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 14. ATV Ride -->
+                <div class="package-card">
+                    <img src="https://s-light.tiket.photos/t/01E25EBZS3W0FY9GTG6C42E1SE/rsfit621414gsm/events/2022/09/28/3339d88c-440b-4894-a23c-d934e7710861-1664352831634-5a9844a0cc8e7c41248dce409b1ce0d4.jpg" alt="ATV Adventure" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Bali ATV Adventure</h3>
+                        <p class="text-gray-600 mb-4">Sensasi off-road dengan ATV melalui sawah dan hutan.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Jungle, Rice Fields, Rivers</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 3 jam</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Bali%20ATV%20Adventure." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 15. Dolphin Tour -->
+                <div class="package-card">
+                    <img src="https://www.baliagatour.co.id/wp-content/uploads/2025/05/Pantai-Lovina-Salah-Satu-Pantai-Wisata-Lumba-Lumba-di-Bali-Utara.jpg" alt="Lovina Dolphin Watching" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Lovina Dolphin Watching</h3>
+                        <p class="text-gray-600 mb-4">Saksikan lumba-lumba liar di laut utara Bali saat matahari terbit.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Lovina Beach</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 5 jam</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Lovina%20Dolphin%20Watching." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- 16. Spiritual Cleansing -->
+                <div class="package-card">
+                    <img src="https://soc-phoenix.s3-ap-southeast-1.amazonaws.com/wp-content/uploads/2018/03/21164449/shutterstock_577887937.jpg" alt="Tirta Empul Temple" class="package-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Bali Spiritual Cleansing Tour</h3>
+                        <p class="text-gray-600 mb-4">Rasakan pengalaman penyucian diri tradisional Bali di Tirta Empul.</p>
+                        <div class="space-y-2 text-gray-700 text-sm mb-4">
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Tirta Empul Temple</span>
+                            </div>
+                            <div class="package-card-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Durasi: 4 jam</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20tertarik%20dengan%20paket%20Bali%20Spiritual%20Cleansing%20Tour." target="_blank" class="bg-accent hover:bg-green-500 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300 block text-center">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Existing Package Details Table (Paket Ubud, Tabanan, etc.) -->
+            <!-- Saya akan tetap mempertahankan tabel ini dengan gaya responsif yang sudah dibuat sebelumnya -->
+            <div class="mt-16 bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="package-price-table">
+                        <thead class="bg-primary text-white">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Paket</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Destinasi</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Durasi</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Harga</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Fasilitas</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium" data-label="Paket">Paket Ubud</td>
+                                <td class="px-6 py-4" data-label="Destinasi">Tegallalang, Goa Gajah, Tirta Empul</td>
+                                <td class="px-6 py-4" data-label="Durasi">8-10 jam</td>
+                                <td class="px-6 py-4 font-bold" data-label="Harga">Rp 550.000/orang</td>
+                                <td class="px-6 py-4" data-label="Fasilitas">Transport, Guide, Tiket</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium" data-label="Paket">Paket Tabanan</td>
+                                <td class="px-6 py-4" data-label="Destinasi">Tanah Lot, Batukaru, Jatiluwih</td>
+                                <td class="px-6 py-4" data-label="Durasi">8-10 jam</td>
+                                <td class="px-6 py-4 font-bold" data-label="Harga">Rp 650.000/orang</td>
+                                <td class="px-6 py-4" data-label="Fasilitas">Transport, Guide, Makan</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium" data-label="Paket">Paket Buleleng</td>
+                                <td class="px-6 py-4" data-label="Destinasi">Lovina, Gitgit, Banjar Hot Spring</td>
+                                <td class="px-6 py-4" data-label="Durasi">10-12 jam</td>
+                                <td class="px-6 py-4 font-bold" data-label="Harga">Rp 750.000/orang</td>
+                                <td class="px-6 py-4" data-label="Fasilitas">Transport, Perahu, Tiket</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium" data-label="Paket">Paket Nusa Dua</td>
+                                <td class="px-6 py-4" data-label="Destinasi">Pantai Geger, Uluwatu, GWK</td>
+                                <td class="px-6 py-4" data-label="Durasi">8-10 jam</td>
+                                <td class="px-6 py-4 font-bold" data-label="Harga">Rp 600.000/orang</td>
+                                <td class="px-6 py-4" data-label="Fasilitas">Transport, Guide, Tiket</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <a href="https://wa.me/6282342801495?text=Halo%20Parama%20Tour,%20saya%20ingin%20tanya%20tentang%20paket%20wisata%20lainnya" target="_blank" class="inline-block bg-accent hover:bg-green-500 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300">
+                    Konsultasikan Paket Anda
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Testimonial Pelanggan</h2>
+                <p class="max-w-2xl mx-auto">Apa kata mereka tentang pengalaman wisata bersama Parama Tour and Travel</p>
+                <div class="w-20 h-1 bg-secondary mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="h-12 w-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/55ab9a94-51cf-4498-9894-b52debaf9df6.png" alt="Foto profil Maria Sari - pelanggan wanita yang tersenyum dengan latar belakang sawah Ubud">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Maria Sari</h4>
+                            <div class="flex text-yellow-300">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Pengalaman wisata di Ubud bersama Parama Tour sangat menyenangkan. Guide-nya ramah dan sangat berpengetahuan. Transportasi nyaman dan jadwal perjalanan sangat baik."</p>
+                </div>
+
+                <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="h-12 w-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a62a1e97-aa60-4ce1-b1ee-aa64cf68be0d.png" alt="Foto profil Budi Kurniawan - pelanggan pria dengan kacamata memegang kamera di depan Pura Tanah Lot">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Budi Kurniawan</h4>
+                            <div class="flex text-yellow-300">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Paket Tabanan sangat recommended. Pemandu wisatanya bisa menceritakan sejarah dan makna dari setiap tempat yang kami kunjungi. Makan siangnya juga enak!"</p>
+                </div>
+
+                <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="h-12 w-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/42d19cab-6298-4aa6-b0ad-a83c8108c6dc.png" alt="Foto keluarga Anwar dengan latar belakang pantai Lovina saat matahari terbit">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Keluarga Anwar</h4>
+                            <div class="flex text-yellow-300">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Anak-anak kami sangat senang melihat lumba-lumba di Lovina. Driver dan guide sangat perhatian dan membuat perjalanan kami sangat nyaman. Terima kasih Parama Tour!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-primary mb-4">Lokasi Kami</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Kunjungi kantor kami untuk konsultasi langsung tentang paket wisata Bali</p>
+                <div class="w-20 h-1 bg-secondary mx-auto"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/2">
+                    <h3 class="text-xl font-bold text-primary mb-4">Parama Tour and Travel</h3>
+                    <div class="mb-4">
+                        <div class="flex items-start mb-3">
+                            <i class="fas fa-map-marker-alt text-secondary text-xl mr-4 mt-1"></i>
+                            <p>Jl. Mertasari Gang Bambu I No. 6, Sidakarya, South Denpasar, Denpasar City, Bali 80224</p>
+                        </div>
+                        <div class="flex items-start mb-3">
+                            <i class="fas fa-phone-alt text-secondary text-xl mr-4 mt-1"></i>
+                            <p>082342801495</p>
+                        </div>
+                        <div class="flex items-start mb-3">
+                            <i class="fas fa-envelope text-secondary text-xl mr-4 mt-1"></i>
+                            <p>paramatourtravelbali@gmail.com</p>
+                        </div>
+                        <div class="flex items-start mb-3">
+                            <i class="fas fa-clock text-secondary text-xl mr-4 mt-1"></i>
+                            <p>Open daily : 08.00 - 17.00 WITA</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h4 class="text-lg font-bold text-primary mb-4">Follow Kami</h4>
+                        <div class="flex space-x-4">
+                            <a href="https://instagram.com/paramatourandtravel2025" target="_blank" class="bg-gray-100 hover:bg-secondary hover:text-white text-gray-800 p-3 rounded-full transition duration-300">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="https://facebook.com/paramatourandtravel2025" target="_blank" class="bg-gray-100 hover:bg-blue-700 hover:text-white text-gray-800 p-3 rounded-full transition duration-300">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                            <a href="https://tiktok.com/@paramatourandtravel2025" target="_blank" class="bg-gray-100 hover:bg-black hover:text-white text-gray-800 p-3 rounded-full transition duration-300">
+                                <i class="fab fa-tiktok text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:w-1/2">
+                    <div class="h-96 w-full rounded-lg overflow-hidden shadow-xl">
+                        <iframe src="https://www.google.com/maps?q=-8.707929562326632,115.23164201081003&hl=id&z=16&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+
+                    <div class="mt-4 text-sm text-gray-600">
+                        <p>*Anda dapat menggunakan Google Maps untuk menavigasi ke lokasi kami. Area berada di gang masuk dari Jl. Mertasari, Sidakarya.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-primary mb-4">Kontak Kami</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Siap membantu merencanakan liburan impian Anda di Bali</p>
+                <div class="w-20 h-1 bg-secondary mx-auto"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/2">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Nomor WhatsApp</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+
+                        <div>
+                            <label for="package" class="block text-sm font-medium text-gray-700 mb-1">Paket yang Diminati</label>
+                            <select id="package" name="package" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                                <option value="">Pilih Paket</option>
+                                <option value="ubud">Paket Ubud Tour</option>
+                                <option value="tabanan">Paket Tabanan Tour</option>
+                                <option value="buleleng">Paket Buleleng & Lovina</option>
+                                <option value="nusa dua">Paket Nusa Dua</option>
+                                <option value="custom">Paket Custom</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Pesan Anda</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-md transition duration-300">
+                            Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+
+                <div class="md:w-1/2">
+                    <div class="bg-white p-8 rounded-lg shadow-md h-full">
+                        <h3 class="text-xl font-bold text-primary mb-6">Hubungi Kami Langsung</h3>
+
+                        <a href="https://wa.me/6282342801495" target="_blank" class="flex items-center justify-between bg-green-100 hover:bg-green-500 hover:text-white p-4 rounded-lg mb-4 transition duration-300 group">
+                            <div class="flex items-center">
+                                <div class="bg-green-500 text-white p-3 rounded-full mr-4">
+                                    <i class="fab fa-whatsapp text-xl"></i>
+                                </div>
+                                <span class="font-bold">+62 823-4280-1495</span>
+                            </div>
+                            <i class="fas fa-arrow-right group-hover:text-white"></i>
+                        </a>
+
+                        <div class="border-b border-gray-200 my-6"></div>
+
+                        <h4 class="text-lg font-bold text-primary mb-4">Jadwal Buka</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span>Senin - Jumat</span>
+                                <span>08.00 - 17.00 WITA</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Sabtu - Minggu</span>
+                                <span>09.00 - 15.00 WITA</span>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-gray-200 my-6"></div>
+
+                        <h4 class="text-lg font-bold text-primary mb-4">Pembayaran Diterima</h4>
+                        <div class="grid grid-cols-3 gap-4">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToeYAZvF1KJPn5-2jA3SdoBD3bOI-1qIaP_Q&s" alt="Logo pembayaran bank BCA dengan warna dominan biru tua" class="payment-method h-12 object-contain">
+                            <img src="https://img.favpng.com/11/21/0/bank-mandiri-logo-credit-card-portable-network-graphics-png-favpng-eKAzGztwkeFShSvWC7UBuWz9w.jpg" alt="Logo pembayaran bank Mandiri dengan warna dominan hijau" class="payment-method h-12 object-contain">
+                            <img src="https://thumbnail.imgbin.com/15/20/14/imgbin-logo-bank-rakyat-indonesia-graphics-brand-product-design-2biuvjMH0b0MRusjbzFcg1Gjp_t.jpg" alt="Logo pembayaran bank BRI dengan warna dominan merah dan kuning" class="payment-method h-12 object-contain">
+                            <img src="https://cdn.imgbin.com/6/11/24/imgbin-bank-negara-indonesia-bank-rakyat-indonesia-bank-permata-sms-banking-bank-15hNMZp7kB7iAN0XeMV4hJYP0.jpg" alt="Logo pembayaran bank BNI dengan warna dominan biru dan kuning" class="payment-method h-12 object-contain">
+                            <img src="https://bloguna.com/wp-content/uploads/2025/05/Logo-DANA-Format-PNG-CDR-AI-EPS-SVG-300x164.png" alt="Logo pembayaran DANA dengan warna dominan biru muda" class="payment-method h-12 object-contain">
+                            <img src="https://bloguna.com/wp-content/uploads/2025/06/Logo-OVO-Format-PNG-CDR-EPS-SVG-Kualitas-HD-300x240.png" alt="Logo pembayaran OVO dengan warna dominan ungu" class="payment-method h-12 object-contain">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <img src="https://i.ibb.co.com/sdnfLpmw/logo-parama-tour.png" alt="Logo kecil Parama Tour and Travel dengan warna putih" class="h-10 mr-3">
+                        <h3 class="text-xl font-bold">PARAMA TOUR AND TRAVEL</h3>
+                    </div>
+                    <p class="text-gray-400">Biro perjalanan profesional yang membantu Anda merencanakan liburan impian di Bali dengan layanan terbaik.</p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Tautan Cepat</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition duration-300">Beranda</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition duration-300">Tentang Kami</a></li>
+                        <li><a href="#destinations" class="text-gray-400 hover:text-white transition duration-300">Destinasi</a></li>
+                        <li><a href="#packages" class="text-gray-400 hover:text-white transition duration-300">Paket Wisata</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition duration-300">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Kontak</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3"></i>
+                            <span>Jl.Mertasari Gang Bambu I No.6, Sidakarya, Denpasar Selatan, Kota Denpasar, Bali 80224</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-3"></i>
+                            <span>082342801495</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3"></i>
+                            <span>paramatourtravelbali@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Media Sosial</h4>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="https://instagram.com/paramatourandtravel2025" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="https://facebook.com/paramatourandtravel2025" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="https://tiktok.com/@paramatourandtravel2025" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-tiktok text-xl"></i>
+                        </a>
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>© 2025 Parama Tour and Travel. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6282342801495" target="_blank" class="fixed bottom-8 right-8 bg-green-500 hover:bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg transition duration-300 z-50">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (mobileMenu.classList.contains('active')) {
+                        mobileMenu.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Form Submission Handler
+        const contactForm = document.querySelector('form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const package = document.getElementById('package').value;
+                const message = document.getElementById('message').value;
+
+                // Construct WhatsApp message
+                const whatsappMessage = `Halo Parama Tour, saya ${name} (%0AEmail: ${email}) (%0ANomor HP: ${phone}) (%0APaket Wisata: ${package}) (%0APesan: ${message})`;
+
+                // Open WhatsApp with pre-filled message
+                window.open(`https://wa.me/628342801495?text=${whatsappMessage}`, '_blank');
+
+                // Reset form
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
